@@ -7,6 +7,7 @@ import { CartDrawerProvider } from '@/app/providers/CartDrawerProvider'
 import { I18nProvider } from '@/app/providers/I18nProvider'
 import { ThemeProvider } from '@/app/providers/ThemeProvider'
 import { useTheme } from '@/app/providers/theme-context'
+import { PERMISSIONS, SELLER_ENTRY_PERMISSIONS } from '@/lib/permissions'
 import { queryClient } from '@/lib/query-client'
 import { ROUTES } from '@/lib/routes'
 import { AccountShell } from '@/shells/AccountShell'
@@ -14,6 +15,7 @@ import { AuthShell } from '@/shells/AuthShell'
 import { StorefrontShell } from '@/shells/StorefrontShell'
 import { GuestOnly } from '@/shells/guards/GuestOnly'
 import { RequireAuth } from '@/shells/guards/RequireAuth'
+import { RequirePermission } from '@/shells/guards/RequirePermission'
 import { ErrorBoundary } from '@/ui/ErrorBoundary'
 import { PageSkeleton } from '@/ui/Skeleton'
 
@@ -44,6 +46,18 @@ const ForgotPasswordScreen = lazyScreen(() => import('@/screens/ForgotPasswordSc
 const OauthCallbackScreen = lazyScreen(() => import('@/screens/OauthCallbackScreen'), 'OauthCallbackScreen')
 const ForbiddenScreen = lazyScreen(() => import('@/screens/ForbiddenScreen'), 'ForbiddenScreen')
 const NotFoundScreen = lazyScreen(() => import('@/screens/NotFoundScreen'), 'NotFoundScreen')
+
+const SellerShell = lazyScreen(() => import('@/shells/SellerShell'), 'SellerShell')
+const SellerProductsScreen = lazyScreen(() => import('@/screens/seller/SellerProductsScreen'), 'SellerProductsScreen')
+const SellerProductFormScreen = lazyScreen(
+  () => import('@/screens/seller/SellerProductFormScreen'),
+  'SellerProductFormScreen',
+)
+const SellerOrdersScreen = lazyScreen(() => import('@/screens/seller/SellerOrdersScreen'), 'SellerOrdersScreen')
+const SellerOrderDetailScreen = lazyScreen(
+  () => import('@/screens/seller/SellerOrderDetailScreen'),
+  'SellerOrderDetailScreen',
+)
 
 function ThemedToaster() {
   const { theme } = useTheme()
@@ -105,6 +119,27 @@ export function App() {
                           <Route path={ROUTES.forgotPassword} element={<ForgotPasswordScreen />} />
                         </Route>
                         <Route path={ROUTES.oauthGoogleCallback} element={<OauthCallbackScreen />} />
+                      </Route>
+
+                      <Route element={<RequireAuth />}>
+                        <Route element={<RequirePermission anyOf={SELLER_ENTRY_PERMISSIONS} />}>
+                          <Route path={ROUTES.sellerRoot} element={<SellerShell />}>
+                            <Route index element={<Navigate to={ROUTES.sellerProducts} replace />} />
+                            <Route element={<RequirePermission {...PERMISSIONS.MANAGE_PRODUCTS_LIST} />}>
+                              <Route path="products" element={<SellerProductsScreen />} />
+                            </Route>
+                            <Route element={<RequirePermission {...PERMISSIONS.MANAGE_PRODUCTS_CREATE} />}>
+                              <Route path="products/new" element={<SellerProductFormScreen />} />
+                            </Route>
+                            <Route element={<RequirePermission {...PERMISSIONS.MANAGE_PRODUCTS_UPDATE} />}>
+                              <Route path="products/:productId/edit" element={<SellerProductFormScreen />} />
+                            </Route>
+                            <Route element={<RequirePermission {...PERMISSIONS.MANAGE_ORDERS_LIST} />}>
+                              <Route path="orders" element={<SellerOrdersScreen />} />
+                              <Route path="orders/:orderId" element={<SellerOrderDetailScreen />} />
+                            </Route>
+                          </Route>
+                        </Route>
                       </Route>
                     </Routes>
                   </Suspense>
