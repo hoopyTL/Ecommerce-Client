@@ -1,0 +1,35 @@
+export const ROUTES = {
+  home: '/',
+  products: '/products',
+  productDetail: (productId: number | string) => `/products/${productId}`,
+  shop: (shopId: number | string) => `/shops/${shopId}`,
+  cart: '/cart',
+  checkout: '/checkout',
+  payment: (paymentId: number | string) => `/payment/${paymentId}`,
+  login: '/login',
+  register: '/register',
+  forgotPassword: '/forgot-password',
+  oauthGoogleCallback: '/oauth-google-callback',
+  accountProfile: '/account/profile',
+  accountSecurity: '/account/security',
+  accountOrders: '/account/orders',
+  accountOrderDetail: (orderId: number | string) => `/account/orders/${orderId}`,
+  forbidden: '/forbidden',
+
+  // Seller Portal (Phase 2)
+  sellerRoot: '/seller',
+  sellerProducts: '/seller/products',
+  sellerProductNew: '/seller/products/new',
+  sellerProductEdit: (productId: number | string) => `/seller/products/${productId}/edit`,
+  sellerOrders: '/seller/orders',
+  sellerOrderDetail: (orderId: number | string) => `/seller/orders/${orderId}`,
+
+  // Admin Backoffice (Phase 2)
+  adminRoot: '/admin',
+  adminBrands: '/admin/brands',
+  adminCategories: '/admin/categories',
+  adminLanguages: '/admin/languages',
+  adminUsers: '/admin/users',
+  adminRoles: '/admin/roles',
+  adminPermissions: '/admin/permissions',
+} as const
