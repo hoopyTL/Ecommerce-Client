@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ComponentType } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
 import { AuthProvider } from '@/app/providers/AuthProvider'
@@ -9,9 +9,11 @@ import { ThemeProvider } from '@/app/providers/ThemeProvider'
 import { useTheme } from '@/app/providers/theme-context'
 import { queryClient } from '@/lib/query-client'
 import { ROUTES } from '@/lib/routes'
+import { AccountShell } from '@/shells/AccountShell'
 import { AuthShell } from '@/shells/AuthShell'
 import { StorefrontShell } from '@/shells/StorefrontShell'
 import { GuestOnly } from '@/shells/guards/GuestOnly'
+import { RequireAuth } from '@/shells/guards/RequireAuth'
 import { ErrorBoundary } from '@/ui/ErrorBoundary'
 import { PageSkeleton } from '@/ui/Skeleton'
 
@@ -28,6 +30,13 @@ function lazyScreen<T extends Record<string, unknown>, K extends keyof T>(
 const CatalogScreen = lazyScreen(() => import('@/screens/CatalogScreen'), 'CatalogScreen')
 const ProductDetailScreen = lazyScreen(() => import('@/screens/ProductDetailScreen'), 'ProductDetailScreen')
 const ShopScreen = lazyScreen(() => import('@/screens/ShopScreen'), 'ShopScreen')
+const CartScreen = lazyScreen(() => import('@/screens/CartScreen'), 'CartScreen')
+const CheckoutScreen = lazyScreen(() => import('@/screens/CheckoutScreen'), 'CheckoutScreen')
+const PaymentQrScreen = lazyScreen(() => import('@/screens/PaymentQrScreen'), 'PaymentQrScreen')
+const OrdersScreen = lazyScreen(() => import('@/screens/OrdersScreen'), 'OrdersScreen')
+const OrderDetailScreen = lazyScreen(() => import('@/screens/OrderDetailScreen'), 'OrderDetailScreen')
+const ProfileScreen = lazyScreen(() => import('@/screens/ProfileScreen'), 'ProfileScreen')
+const SecurityScreen = lazyScreen(() => import('@/screens/SecurityScreen'), 'SecurityScreen')
 const LoginScreen = lazyScreen(() => import('@/screens/LoginScreen'), 'LoginScreen')
 const RegisterScreen = lazyScreen(() => import('@/screens/RegisterScreen'), 'RegisterScreen')
 const ForgotPasswordScreen = lazyScreen(() => import('@/screens/ForgotPasswordScreen'), 'ForgotPasswordScreen')
@@ -71,6 +80,20 @@ export function App() {
                         <Route path="/products/:productId" element={<ProductDetailScreen />} />
                         <Route path="/shops/:shopId" element={<ShopScreen />} />
                         <Route path={ROUTES.forbidden} element={<ForbiddenScreen />} />
+
+                        <Route element={<RequireAuth />}>
+                          <Route path={ROUTES.cart} element={<CartScreen />} />
+                          <Route path={ROUTES.checkout} element={<CheckoutScreen />} />
+                          <Route path="/payment/:paymentId" element={<PaymentQrScreen />} />
+                          <Route path="/account" element={<Navigate to={ROUTES.accountOrders} replace />} />
+                          <Route element={<AccountShell />}>
+                            <Route path={ROUTES.accountOrders} element={<OrdersScreen />} />
+                            <Route path="/account/orders/:orderId" element={<OrderDetailScreen />} />
+                            <Route path={ROUTES.accountProfile} element={<ProfileScreen />} />
+                            <Route path={ROUTES.accountSecurity} element={<SecurityScreen />} />
+                          </Route>
+                        </Route>
+
                         <Route path="*" element={<NotFoundScreen />} />
                       </Route>
 
