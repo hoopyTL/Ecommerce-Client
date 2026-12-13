@@ -27,6 +27,7 @@ function lazyScreen<T extends Record<string, unknown>, K extends keyof T>(
   })
 }
 
+const StorefrontHomeScreen = lazyScreen(() => import('@/screens/StorefrontHomeScreen'), 'StorefrontHomeScreen')
 const CatalogScreen = lazyScreen(() => import('@/screens/CatalogScreen'), 'CatalogScreen')
 const ProductDetailScreen = lazyScreen(() => import('@/screens/ProductDetailScreen'), 'ProductDetailScreen')
 const ShopScreen = lazyScreen(() => import('@/screens/ShopScreen'), 'ShopScreen')
@@ -75,7 +76,7 @@ export function App() {
                   <Suspense fallback={<PageSkeleton />}>
                     <Routes>
                       <Route element={<StorefrontShell />}>
-                        <Route index element={<CatalogScreen />} />
+                        <Route index element={<StorefrontHomeScreen />} />
                         <Route path={ROUTES.products} element={<CatalogScreen />} />
                         <Route path="/products/:productId" element={<ProductDetailScreen />} />
                         <Route path="/shops/:shopId" element={<ShopScreen />} />
