@@ -4,7 +4,9 @@ import type { ApiResponse, NormalizedApiError, SupportedLang } from '@/contracts
 import { translateErrorMessage } from './error-messages'
 import { clearAuthTokens, getAccessToken, getRefreshToken, getStoredLang, setAuthTokens } from './storage'
 
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api/v1'
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000/api/v1')
+  .trim()
+  .replace(/\/+$/, '')
 
 interface RetriableRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean
