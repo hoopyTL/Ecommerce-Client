@@ -12,69 +12,6 @@ export interface ResolvedTranslation {
   isFallbackNotice: boolean
 }
 
-const VI_SEED_DIACRITICS_MAP: Record<string, string> = {
-  // Root & Sub Categories
-  'Phu kien': 'Phụ kiện',
-  'Op lung, dong ho thong minh va phu kien di kem.': 'Ốp lưng, đồng hồ thông minh và phụ kiện đi kèm.',
-  'Dong ho thong minh': 'Đồng hồ thông minh',
-  'Dong ho theo doi suc khoe va tap luyen the thao.': 'Đồng hồ theo dõi sức khỏe và tập luyện thể thao.',
-  'Op lung dien thoai': 'Ốp lưng điện thoại',
-  'Op lung chong soc va op lung tu tinh MagSafe.': 'Ốp lưng chống sốc và ốp lưng từ tính MagSafe.',
-  'Thoi trang': 'Thời trang',
-  'Ao thun, giay the thao va balo thoi trang hang ngay.': 'Áo thun, giày thể thao và balo thời trang hàng ngày.',
-  Balo: 'Balo',
-  'Balo laptop va balo di hoc, di lam gon nhe.': 'Balo laptop và balo đi học, đi làm gọn nhẹ.',
-  'Giay the thao': 'Giày thể thao',
-  'Giay sneaker co dien va giay chay bo.': 'Giày sneaker cổ điển và giày chạy bộ.',
-  'Ao thun': 'Áo thun',
-  'Ao thun cotton co ban va ao ni mac hang ngay.': 'Áo thun cotton cơ bản và áo nỉ mặc hàng ngày.',
-  'Thiet bi dien tu': 'Thiết bị điện tử',
-  'Dien thoai, may tinh xach tay va thiet bi am thanh.': 'Điện thoại, máy tính xách tay và thiết bị âm thanh.',
-  'Am thanh': 'Âm thanh',
-  'Tai nghe chup tai, tai nghe khong day va loa di dong.': 'Tai nghe chụp tai, tai nghe không dây và loa di động.',
-  'May tinh xach tay': 'Máy tính xách tay',
-  'Laptop mong nhe cho cong viec va sang tao noi dung.': 'Laptop mỏng nhẹ cho công việc và sáng tạo nội dung.',
-  'Dien thoai thong minh': 'Điện thoại thông minh',
-  'Cac dong dien thoai flagship va tam trung moi nhat.': 'Các dòng điện thoại flagship và tầm trung mới nhất.',
-
-  // Brand Descriptions
-  'Giay the thao, trang phuc tap luyen va balo chinh hang.': 'Giày thể thao, trang phục tập luyện và balo chính hãng.',
-  'Chuyen gia am thanh chong on, tai nghe va thiet bi giai tri.': 'Chuyên gia âm thanh chống ồn, tai nghe và thiết bị giải trí.',
-  'Tap doan dien tu tieu dung voi he sinh thai Galaxy da dang.': 'Tập đoàn điện tử tiêu dùng với hệ sinh thái Galaxy đa dạng.',
-  'Thuong hieu dien thoai, may tinh va thiet bi deo cao cap.': 'Thương hiệu điện thoại, máy tính và thiết bị đeo cao cấp.',
-
-  // Product Names & Descriptions
-  'Ao Thun Co Tron Uniqlo Dry Nhanh Kho': 'Áo Thun Cổ Tròn Uniqlo Dry Nhanh Khô',
-  'Vai thoang khi tham hut mo hoi tot, phu hop thoi tiet nong am.':
-    'Vải thoáng khí thấm hút mồ hôi tốt, phù hợp thời tiết nóng ẩm.',
-  'Ngan chong soc laptop 15 inch, vai polyester day dan chong tham nhe.':
-    'Ngăn chống sốc laptop 15 inch, vải polyester dày dặn chống thấm nhẹ.',
-  'Giay The Thao Nike Air Force 1 Co Dien': 'Giày Thể Thao Nike Air Force 1 Cổ Điển',
-  'Form giay bieu tuong, de dem Air em ai phu hop di hang ngay.':
-    'Form giày biểu tượng, đế đệm Air êm ái phù hợp đi hàng ngày.',
-  'Op lung trong suot Apple MagSafe': 'Ốp lưng trong suốt Apple MagSafe',
-  'Chat lieu polycarbonate chong o vang, tuong thich sac khong day MagSafe.':
-    'Chất liệu polycarbonate chống ố vàng, tương thích sạc không dây MagSafe.',
-  'Tai nghe chong on Sony WH-1000XM5': 'Tai nghe chống ồn Sony WH-1000XM5',
-  'Chong on chu dong da micro hang dau, ket noi da diem va pin 30 gio.':
-    'Chống ồn chủ động đa micro hàng đầu, kết nối đa điểm và pin 30 giờ.',
-  'Dien thoai Samsung Galaxy S25 Ultra': 'Điện thoại Samsung Galaxy S25 Ultra',
-  'Man hinh Dynamic AMOLED 2X, but S Pen tich hop va zoom quang hoc 5x.':
-    'Màn hình Dynamic AMOLED 2X, bút S Pen tích hợp và zoom quang học 5x.',
-  'Thiet ke sieu mong khong quat, thoi luong pin den 18 gio cho cong viec di dong.':
-    'Thiết kế siêu mỏng không quạt, thời lượng pin đến 18 giờ cho công việc di động.',
-  'Dien thoai iPhone 16 Pro Chinh Hang': 'Điện thoại iPhone 16 Pro Chính Hãng',
-  'Khung titan ben bi, chip A18 Pro manh me va he thong camera chuyen nghiep.':
-    'Khung titan bền bỉ, chip A18 Pro mạnh mẽ và hệ thống camera chuyên nghiệp.',
-}
-
-export function normalizeVietnameseSeedText(text: string, lang: SupportedLang): string {
-  if (lang !== 'vi' || !text) {
-    return text
-  }
-  return VI_SEED_DIACRITICS_MAP[text] ?? text
-}
-
 const VARIANT_LABEL_VI: Record<string, string> = {
   color: 'Màu sắc',
   colour: 'Màu sắc',
@@ -119,15 +56,15 @@ export function resolveTranslation(
   const exact = list.find((item) => item.languageId === lang)
   if (exact) {
     return {
-      name: normalizeVietnameseSeedText(exact.name || fallbackName, lang),
-      description: normalizeVietnameseSeedText(exact.description || fallbackDescription, lang),
+      name: exact.name || fallbackName,
+      description: exact.description || fallbackDescription,
       isFallbackNotice: false,
     }
   }
   const anyTranslation = list[0]
   return {
-    name: normalizeVietnameseSeedText(fallbackName || anyTranslation?.name || '', lang),
-    description: normalizeVietnameseSeedText(anyTranslation?.description || fallbackDescription, lang),
+    name: fallbackName || anyTranslation?.name || '',
+    description: anyTranslation?.description || fallbackDescription,
     isFallbackNotice: list.length === 0,
   }
 }
