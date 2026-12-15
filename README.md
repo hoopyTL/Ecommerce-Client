@@ -121,8 +121,6 @@ src/
 
 Additional documentation in this repository:
 - [DESIGN.md](DESIGN.md) — Design system tokens (Light & `#202022` Dark Mode, typography, surfaces, motion)
-- [docs/02-frontend-architecture.md](docs/02-frontend-architecture.md) — Layered architecture and core client flow specs
-- [docs/design/SCREEN_MAP.md](docs/design/SCREEN_MAP.md) — Screen-to-endpoint contract matrix
 
 ## Verification & Scripts
 
@@ -152,3 +150,7 @@ npm run build
 | `npm run preview` | `vite preview` | Preview the built production bundle locally |
 
 </details>
+
+## License
+
+Distributed under the [MIT License](LICENSE).

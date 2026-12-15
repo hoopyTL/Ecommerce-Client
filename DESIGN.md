@@ -195,106 +195,106 @@ components:
 
 ## Overview
 
-Vendora là sàn thương mại điện tử đa gian hàng (Multi-vendor Marketplace) kết hợp hai ngành hàng chủ lực là thiết bị công nghệ và thời trang ứng dụng, giao dịch bằng đơn vị tiền tệ VND và hỗ trợ song ngữ Việt - Anh (`vi` / `en`).
+Vendora is a multi-vendor e-commerce marketplace spanning consumer tech and everyday apparel, transacting in VND with bilingual Vietnamese and English (`vi` / `en`) support.
 
-Bản `v2.2.0` tổng hợp trực tiếp ngôn ngữ thiết kế thực chiến của bốn thương hiệu bán lẻ lớn với hệ **Dark Mode xám than chì ấm chuẩn Nike (`#202022`)**, Hero toàn chiều ngang xếp tầng và khung ảnh sản phẩm xám studio phẳng:
-- **Nike (Storefront, Dark Mode & PDP):** Thẻ sản phẩm không viền trên nền `#FFFFFF` (Light) / `#202022` (Dark) + khung ảnh studio phẳng (`#F5F5F5` / `#BBBBBB` không viền tối, không vignette), Hero ảnh chiến dịch toàn chiều ngang xếp trên khối tiêu đề căn giữa in đậm + nút Pill đơn sắc tương phản cao, thanh lọc accordion thu gọn được ("Ẩn bộ lọc") dùng danh sách chữ sạch không radio thô, ô chọn màu bằng ảnh thumbnail thật và ô hết hàng dùng đường gạch chéo mảnh thay vì chữ thừa.
-- **Farfetch (Multi-Vendor Commerce):** Hiển thị tên Gian hàng trung tính trên thẻ và chi tiết sản phẩm, giỏ hàng gom theo gian hàng và theo dõi đơn hàng bằng thanh mốc tiến trình 4 bước.
-- **Apple Store (Hardware Configurator & Links):** Hiển thị chênh lệch giá ngay trên ô chọn dung lượng/cấu hình (`+6.000.000 ₫`), dùng màu `--link` (`#0066CC` / `#66B2FF`) cho liên kết và focus ring, đặt thông số kỹ thuật vào accordion gọn gàng.
-- **Uniqlo (Fast Color Scanning):** Chấm màu biến thể nhỏ đặt ngay dưới ảnh sản phẩm trên trang danh mục và bộ chọn hình ảnh rõ ràng trên nền xám studio đồng nhất.
+Version `v2.2.0` synthesizes practical retail design patterns from four flagship brands with a **Nike-calibrated warm graphite Dark Mode (`#202022`)**, a full-bleed stacked editorial hero, and flat studio-grey product frames:
+- **Nike (Storefront, Dark Mode & PDP):** Borderless product cards on `#FFFFFF` (Light) / `#202022` (Dark) paired with flat studio frames (`#F5F5F5` / `#BBBBBB` with no dark border or vignette), a full-bleed campaign hero above a centered bold headline and high-contrast monochrome pill CTA, a collapsible accordion filter rail ("Hide Filters") built from clean text-rail buttons instead of native radios, real thumbnail colorway pickers, and thin diagonal strike-through lines for out-of-stock options.
+- **Farfetch (Multi-Vendor Commerce):** Neutral shop attribution on catalog cards and product detail pages, shop-grouped carts, and a 4-step horizontal order milestone bar.
+- **Apple Store (Hardware Configurator & Links):** Inline price deltas directly inside storage/configuration tiles (`+6.000.000 ₫`), `--link` (`#0066CC` / `#66B2FF`) for text links and keyboard focus rings, and technical specifications tucked into a clean accordion.
+- **Uniqlo (Fast Color Scanning):** Compact variant color dots directly beneath catalog thumbnails and crisp product imagery on uniform studio-grey surfaces.
 
 ## Colors
 
-Bảng màu tối giản tuyệt đối để ảnh sản phẩm thật giữ vị trí trung tâm:
+An intentionally minimal palette keeps real product photography at the center of attention:
 
-| Token (`src/styles/tokens.css`) | Light | Dark (`.dark` / `data-theme="dark"`) | Vai trò ngữ nghĩa |
+| Token (`src/styles/tokens.css`) | Light | Dark (`.dark` / `data-theme="dark"`) | Semantic Role |
 | --- | --- | --- | --- |
-| `--bg` | `#FFFFFF` | `#202022` | Nền trang chính xám than chì ấm chuẩn Nike, danh sách đơn hàng phẳng |
-| `--surface` | `#F5F5F5` | `#2B2B2E` | Nền phụ, thanh điều khiển, ô nhập liệu |
-| `--surface-elevated` | `#FFFFFF` | `#323236` | Nền Drawer, Modal, Popover |
-| `--ink` | `#111111` | `#FFFFFF` | Chữ chính, tiêu đề, viền chọn active `1.5px` |
-| `--ink-muted` | `#707072` | `#B8B8BE` | Tên Gian hàng, thương hiệu, giá gốc bị gạch, nhãn phụ |
-| `--border` | `#E5E5E5` | `rgba(255, 255, 255, 0.14)` (`#3D3D42`) | Đường kẻ phân cách mảnh `1px`, viền ô chọn và ô nhập |
-| `--border-strong` | `#CCCCCC` | `rgba(255, 255, 255, 0.28)` (`#5C5C62`) | Trạng thái hover của ô chọn và đường kẻ |
-| `--primary` | `#111111` | `#FFFFFF` | Nền nút Pill hành động chính (`Thêm vào giỏ hàng`, `Thanh toán`) |
-| `--primary-hover` | `#2E2E30` | `#E2E2E5` | Hover nút Pill chính |
-| `--on-primary` | `#FFFFFF` | `#111111` | Chữ trên nút Pill chính |
-| `--link` | `#0066CC` | `#66B2FF` | Liên kết chữ kiểu Apple và focus ring bàn phím |
-| `--sale` | `#D30005` | `#FF6961` | Giá trị dành riêng cho chiến dịch flash-sale có nhãn phụ; giá bán lẻ mặc định giữ đơn sắc `--ink` kèm giá gốc `--ink-muted` gạch ngang |
-| `--success` | `#007D48` | `#4CD964` | Văn bản/icon xác nhận thanh toán thành công, đã giao |
-| `--warning` | `#B45309` | `#FBBF24` | Nhãn chữ cảnh báo tồn kho thấp (`Chỉ còn X sản phẩm`) |
-| `--danger` | `#D30005` | `#FF6961` | Xác nhận hủy/xóa cuối trong modal và lỗi validation |
+| `--bg` | `#FFFFFF` | `#202022` | Primary page canvas (Nike warm graphite in Dark Mode) and flat order lists |
+| `--surface` | `#F5F5F5` | `#2B2B2E` | Secondary surfaces, control bars, input fields |
+| `--surface-elevated` | `#FFFFFF` | `#323236` | Drawers, modals, popovers |
+| `--ink` | `#111111` | `#FFFFFF` | Primary text, headings, `1.5px` active selection borders |
+| `--ink-muted` | `#707072` | `#B8B8BE` | Shop names, brands, strikethrough original prices, secondary labels |
+| `--border` | `#E5E5E5` | `rgba(255, 255, 255, 0.14)` (`#3D3D42`) | Hairline `1px` dividers, selector and input borders |
+| `--border-strong` | `#CCCCCC` | `rgba(255, 255, 255, 0.28)` (`#5C5C62`) | Hover state for selector tiles and emphasis dividers |
+| `--primary` | `#111111` | `#FFFFFF` | Primary pill CTA fill (`Add to Cart`, `Checkout`) |
+| `--primary-hover` | `#2E2E30` | `#E2E2E5` | Primary pill CTA hover state |
+| `--on-primary` | `#FFFFFF` | `#111111` | Text on primary pill CTA |
+| `--link` | `#0066CC` | `#66B2FF` | Apple-style text links and keyboard focus rings |
+| `--sale` | `#D30005` | `#FF6961` | Reserved strictly for labeled flash-sale campaigns; standard retail prices stay monochrome `--ink` with strikethrough `--ink-muted` compare-at price |
+| `--success` | `#007D48` | `#4CD964` | Payment confirmation and delivered status accents |
+| `--warning` | `#B45309` | `#FBBF24` | Low-stock warning copy (`Only X left`) |
+| `--danger` | `#D30005` | `#FF6961` | Final destructive confirmation in modals and validation errors |
 
-Quy chuẩn kỷ luật màu sắc:
-- **Cấm hoàn toàn badge viên thuốc nền pastel và chấm tròn phát sáng (`•`)** trên trang sản phẩm, đơn hàng hay QR.
-- **Khung ảnh studio trong Dark Mode (Nike Flat Studio-Grey Tiles):** Mọi khung ảnh studio (`.card-media`, `.pdp-stage`, `.rail-thumb`, `.color-tile`, `.cart-thumb`, `.order-thumb`) trong Dark Mode dùng nền `#B6B6BA` và `filter: brightness(0.75) contrast(1.05) saturate(1.08)` để chuyển nền studio `#F5F5F5` về xám trung tính phẳng `#BBBBBB` (tương đương `#ACACAC`–`#BCBCBC` trên Nike Dark), **không viền tối, không lớp phủ vignette mờ rìa**.
-- **Bề mặt trình duyệt (`::selection`):** `background-color: var(--ink); color: var(--bg)`.
-- **Quy chuẩn vai trò trên Shell:** `.role-buyer` dùng bộ màu chuẩn trên; `.role-seller` và `.role-admin` dự trữ cho Giai đoạn 2.
+Color discipline rules:
+- **No pastel pill badges or glowing status dots (`•`)** on product pages, order rows, or QR screens.
+- **Dark Mode studio image frames (Nike Flat Studio-Grey Tiles):** All studio media containers (`.card-media`, `.pdp-stage`, `.rail-thumb`, `.color-tile`, `.cart-thumb`, `.order-thumb`) in Dark Mode use `#B6B6BA` backgrounds with `filter: brightness(0.75) contrast(1.05) saturate(1.08)` to shift `#F5F5F5` studio backdrops to flat neutral `#BBBBBB` (matching `#ACACAC`–`#BCBCBC` on Nike Dark), with **no dark borders and no edge vignette overlays**.
+- **Text selection (`::selection`):** `background-color: var(--ink); color: var(--bg)`.
+- **Role shell scoping:** Storefront (`.role-buyer`) and operational portals (`.role-seller` and `.role-admin` in `PortalShell`) share the same neutral token system for consistent cross-workspace visual density.
 
 ## Typography
 
-Toàn hệ thống tự host font qua `@fontsource/be-vietnam-pro` và `@fontsource/jetbrains-mono`:
+All fonts are self-hosted via `@fontsource/be-vietnam-pro` and `@fontsource/jetbrains-mono`:
 
-- **Font chính (`--font-sans`):** `Be Vietnam Pro` — dùng cho toàn bộ tiêu đề, tên sản phẩm, mô tả **và toàn bộ giá tiền VND** (`price-lg`, `price-md`) kèm `font-variant-numeric: tabular-nums`.
-- **Font kỹ thuật (`--font-mono`):** `JetBrains Mono` — chỉ dùng cho định danh máy bên trong chi tiết kỹ thuật hoặc luồng thanh toán: mã chuyển khoản `DH2026`, mã đơn `#501`, mã SKU trong accordion thông số, đồng hồ đếm ngược `23:58:42`, ô nhập OTP/TOTP 6 số.
-- **Quy tắc hiển thị chữ:**
-  - Cấm tuyệt đối chuỗi ghép dấu chấm giữa (`A · B · C`) ở tiêu đề, meta thẻ hay hộp mua hàng. Phân tách thông tin bằng khoảng trắng hoặc xuống dòng sạch.
-  - Tiêu đề lớn áp dụng `text-wrap: balance`; mô tả giới hạn `max-width: 65ch`.
-  - Định dạng tiền tệ: `28.990.000 ₫`.
+- **Primary font (`--font-sans`):** `Be Vietnam Pro` — used for all headings, product names, descriptions, **and all VND retail prices** (`price-lg`, `price-md`) with `font-variant-numeric: tabular-nums`.
+- **Technical font (`--font-mono`):** `JetBrains Mono` — restricted to machine identifiers inside technical details or payment flows: transfer codes (`DH2026`), order IDs (`#501`), SKU codes inside specification accordions, countdown timers (`23:58:42`), and 6-digit OTP/TOTP inputs.
+- **Text presentation rules:**
+  - Never concatenate metadata with middle-dot chains (`A · B · C`) in titles, card meta, or buy-boxes; separate fields with whitespace or clean line breaks.
+  - Apply `text-wrap: balance` to display headings and cap prose width at `max-width: 65ch`.
+  - Currency format: `28.990.000 ₫`.
 
 ## Layout
 
-- **Header 3 vùng tinh gọn (`64px`):**
-  1. Trái: Wordmark `VENDORA` sắc nét (không bọc khung chữ nhật).
-  2. Giữa: Liên kết danh mục trực tiếp (`Tất cả`, `Thiết bị điện tử`, `Thời trang`, `Phụ kiện`).
-  3. Phải: Ô tìm kiếm không viền nặng, chuyển đổi `VI / EN`, `Dark / Light`, `Tài khoản`, `Giỏ hàng (N)`.
-- **Hero toàn chiều ngang kiểu Nike (Full-Bleed Editorial Banner + Centered Copy Band):** Ảnh chiến dịch tỷ lệ rộng toàn chiều ngang ở phía trên (sáng, giàu chất liệu, giữ nguyên sáng ở cả 2 chế độ, không áp `mix-blend-mode` hay làm tối ảnh), nối tiếp khối tiêu đề H1 căn giữa (`font-weight: 800`), mô tả ngắn, tên gian hàng + giá và đúng 1 nút Pill `.btn-primary` trên nền `--hero-bg` (`#FFFFFF` Light / `#202022` Dark).
-- **Danh mục & Bộ lọc thu gọn (`S-02`):**
-  - Thanh lọc trái (`240px`) dùng danh sách nút chữ sạch (borderless text-rail buttons, không nút `<input type="radio">` mặc định thô) kèm dấu tích mảnh `14px` cho mục đang chọn trong accordion kẻ mảnh `1px`; khi bấm **"Ẩn bộ lọc"**, lưới sản phẩm mở rộng mượt từ 3 cột lên 4 cột trên desktop (`1280px`).
-- **Trang Chi tiết sản phẩm (`S-04`):** Cột trái `58%` gồm dải ảnh thu nhỏ dọc + khung ảnh chính `#F5F5F5`; cột phải `42%` (sticky, không bọc card viền) chứa tên, gian hàng, giá, ma trận biến thể kiểu Nike/Apple, nút Pill chính và accordion thông số kỹ thuật.
-- **Cấu trúc phẳng cho Checkout & Đơn hàng:** Không lồng thẻ bo góc trong thẻ bo góc; mọi nhóm đơn theo Shop dùng các hàng phân cách bằng đường kẻ `1px solid var(--border)`.
+- **3-zone streamlined header (`64px`):**
+  1. Left: crisp `VENDORA` wordmark (unboxed).
+  2. Center: direct category links (`All`, `Electronics`, `Fashion`, `Accessories`).
+  3. Right: borderless search trigger, `VI / EN` switcher, `Dark / Light` toggle, `Account`, `Cart (N)`.
+- **Nike-style full-bleed editorial hero (Full-Bleed Banner + Centered Copy Band):** Wide full-bleed campaign imagery on top (bright, textured, preserved at full brightness in both themes without `mix-blend-mode` darkening), followed by a centered bold `H1` (`font-weight: 800`), concise subtitle, shop attribution + price, and exactly one `.btn-primary` pill CTA on `--hero-bg` (`#FFFFFF` Light / `#202022` Dark).
+- **Catalog & collapsible filter rail (`S-02`):**
+  - Left filter rail (`240px`) uses borderless text-rail buttons (no raw `<input type="radio">` controls) with a thin `14px` checkmark for active selections inside `1px`-bordered accordions; clicking **"Hide Filters"** smoothly expands the desktop grid (`1280px`) from 3 columns to 4 columns.
+- **Product detail page (`S-04`):** `58%` left column with a vertical thumbnail strip and `#F5F5F5` main stage; `42%` right sticky buy-box (no outer card border) containing title, shop name, price, Nike/Apple variant matrix, primary pill CTA, and specification accordion.
+- **Flat hierarchy for Checkout & Orders:** Never nest rounded cards inside rounded cards; separate shop-grouped order rows with `1px solid var(--border)` rules.
 
 ## Elevation & Depth
 
-Hệ thống retail dựa trên tương phản nền studio (`#F5F5F5` ở Light Mode, xám trung tính phẳng `#BBBBBB` trên nền `#202022` ở Dark Mode), nền trang (`#FFFFFF` / `#202022`), nền phụ (`#F5F5F5` / `#2B2B2E`) và đường kẻ `1px solid var(--border)` thay cho đổ bóng trên thẻ sản phẩm hoặc cột mua hàng. Shadow chỉ dùng cho lớp phủ (`CartDrawer`, `Modal`, `Toast`).
+Visual hierarchy relies on studio backdrop contrast (`#F5F5F5` in Light Mode, flat `#BBBBBB` against `#202022` in Dark Mode), canvas/surface stepping (`#FFFFFF` / `#202022` vs `#F5F5F5` / `#2B2B2E`), and `1px solid var(--border)` hairlines instead of drop shadows on product cards or buy-boxes. Drop shadows are reserved for overlay layers (`CartDrawer`, `Modal`, `Toast`).
 
 ## Shapes
 
-- Khung ảnh sản phẩm trên danh mục (`4:5`): `4px` (`--radius-xs`), kiểu Nike/Farfetch sắc nét.
-- Khung ảnh chính PDP, modal, hộp mã QR: `8px`–`12px` (`--radius-md` / `--radius-lg`).
-- Ô chọn ảnh màu sắc `68px × 68px`, ô chọn dung lượng/size, nút hủy trên hàng: `6px` (`--radius-sm`).
-- Nút CTA chính và phụ (`Thêm vào giỏ hàng`, `Khám phá ngay`, `Tiến hành đặt hàng`): `9999px` (`--radius-full`) đặc trưng Nike/Apple.
-- Chấm màu swatch dưới thẻ sản phẩm: `9999px` (`12px × 12px`).
+- Catalog product media (`4:5`): `4px` (`--radius-xs`), crisp Nike/Farfetch silhouette.
+- Main PDP stage, modals, QR containers: `8px`–`12px` (`--radius-md` / `--radius-lg`).
+- Colorway thumbnail tiles (`68px × 68px`), size/storage tiles, inline cancel actions: `6px` (`--radius-sm`).
+- Primary and secondary CTAs (`Add to Cart`, `Explore Now`, `Place Order`): `9999px` (`--radius-full`).
+- Catalog colorway swatch dots: `9999px` (`12px × 12px`).
 
 ## Components
 
-1. **`ProductCard` (Borderless Retail):** Không viền, không padding bao quanh thẻ. Khối ảnh `4:5` nền `#F5F5F5` phủ đầy chiều rộng cột (hover đổi mượt sang colorway/góc ảnh thứ 2 khi `@media (hover: hover) and (pointer: fine)`). Dưới ảnh gồm: chấm màu biến thể (nếu có), tên sản phẩm, tên Gian hàng riêng dòng, và giá VND đơn sắc `--ink` (kèm giá gốc gạch ngang `--ink-muted` khi có giảm giá, chuẩn Nike/Apple/Farfetch không tô đỏ toàn lưới).
-2. **`ColorwayThumbnailPicker` (Chuẩn Nike):** Hiển thị từng tùy chọn `Màu sắc` bằng ô ảnh studio `68px × 68px` (`border-radius: 6px`). Ô đang chọn có viền `1.5px solid var(--ink)`. Nếu màu đó kết hợp size/dung lượng hiện tại bị `stock === 0`, ảnh mờ `0.42` kèm **đường gạch chéo mảnh từ góc trên trái xuống góc dưới phải**.
-3. **`SizeStorageMatrixPicker` (Chuẩn Nike × Apple):** Lưới ô chữ nhật đồng kích thước (`min-height: 48px`). Khi giá SKU cao hơn giá gốc thấp nhất, hiển thị thêm chênh lệch giá (`+6.000.000 ₫`) ngay dưới nhãn. Ô hết hàng (`stock === 0`) giữ nguyên kích thước, làm mờ chữ và vẽ **đường gạch chéo mảnh qua ô** — không nhét chữ `(Hết hàng)` làm lệch lưới.
-4. **Thông điệp tồn kho tiết chế (Không dot, không ID thô):**
-   - `stock > 6`: ẩn hoàn toàn khỏi buy-box để giữ nhịp thở sạch.
-   - `1 <= stock <= 6`: hiển thị chữ mảnh màu `--warning` (`Chỉ còn X sản phẩm`).
-   - `stock === 0`: hiển thị chữ `--ink-muted` (`Phiên bản này hiện đã hết hàng`).
-   - Mã SKU thật (`SKU-101`) đặt lặng lẽ trong accordion `Chi tiết & Thông số` bên dưới nút CTA.
-5. **`OrderMilestoneRow` (Chuẩn Nike x Farfetch Đơn sắc):** Mỗi đơn hàng hiển thị tên Gian hàng, mã đơn và trạng thái chữ đơn sắc đồng bộ (không dot phát sáng, không pill pastel, không tô màu "đèn giao thông"): đơn đang chạy/chờ thanh toán (`Chờ thanh toán`, `Chờ lấy hàng`, `Đang giao`) dùng `--ink`; đơn kết thúc dùng `--ink-muted` kèm dấu tích mảnh `13px` cho `Đã giao` và chữ thường cho `Đã trả hàng`; `Đã hủy` dùng đỏ đất trầm (`#A63A36` Light / `#D48A87` Dark). Bên dưới là thanh tiến trình **4 mốc ngang** (*Đặt hàng -> Chờ lấy hàng -> Đang giao -> Đã giao*), ảnh `.order-thumb` đồng bộ xám studio ở Dark Mode và liên kết chữ `Hủy đơn hàng` ở trạng thái chờ thanh toán. Các màu nhấn `--success` / `--warning` chỉ dùng cho phản hồi tức thời (như xác nhận vừa thanh toán QR xong và cảnh báo tồn kho thấp trên PDP).
-6. **`<Gate>` & Motion:** Đủ `Loading` (Skeleton), `Error` (nút Thử lại), `Empty` (CTA đặt lại bộ lọc), `403`. Dùng `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` và `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`; cấm `transition: all`.
+1. **`ProductCard` (Borderless Retail):** Zero outer border or padding. Full-bleed `4:5` `#F5F5F5` image frame (cross-fading to the second angle/colorway on hover under `@media (hover: hover) and (pointer: fine)`). Below the media: variant color dots (when available), product name, shop name on its own line, and monochrome `--ink` VND price (with strikethrough `--ink-muted` compare-at price when discounted, avoiding noisy red across the grid).
+2. **`ColorwayThumbnailPicker` (Nike Pattern):** Displays each `Color` option as a `68px × 68px` studio thumbnail tile (`border-radius: 6px`). Active selection uses `1.5px solid var(--ink)`. When the color + selected size/storage has `stock === 0`, the thumbnail dims to `0.42` opacity with a **thin diagonal slash from top-left to bottom-right**.
+3. **`SizeStorageMatrixPicker` (Nike × Apple Pattern):** Uniform rectangular grid (`min-height: 48px`). When a SKU costs more than the lowest variant price, displays the inline price delta (`+6.000.000 ₫`) directly beneath the label. Out-of-stock tiles (`stock === 0`) preserve exact grid geometry with muted text and a **diagonal slash across the tile** rather than injecting `(Out of stock)` copy that breaks alignment.
+4. **Restrained inventory messaging (no dots, no raw IDs):**
+   - `stock > 6`: omitted from the buy-box to keep visual breathing room.
+   - `1 <= stock <= 6`: subtle `--warning` label (`Only X left`).
+   - `stock === 0`: muted `--ink-muted` copy (`This variant is currently out of stock`).
+   - Raw SKU identifiers (`SKU-101`) live quietly inside the `Details & Specifications` accordion below the CTA.
+5. **`OrderMilestoneRow` (Monochrome Nike × Farfetch Pattern):** Each order row shows shop name, order code, and synchronized monochrome text status (no glowing dots, pastel pills, or traffic-light badges): active/pending orders (`Pending Payment`, `Pending Pickup`, `In Delivery`) use `--ink`; completed states use `--ink-muted` with a thin `13px` checkmark for `Delivered` and plain text for `Returned`; `Cancelled` uses muted terracotta (`#A63A36` Light / `#D48A87` Dark). Underneath sits a **4-step horizontal progress bar** (*Placed -> Pending Pickup -> In Delivery -> Delivered*), a dark-mode-calibrated `.order-thumb`, and a text `Cancel Order` link while awaiting payment. Accent colors (`--success` / `--warning`) are reserved for immediate feedback (QR payment confirmation and PDP low-stock alerts).
+6. **`<Gate>` & Motion:** Explicit `Loading` (skeleton), `Error` (retry CTA), `Empty` (reset filters CTA), and `403` states. Use `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` and `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`; never use `transition: all`.
 
 ## Do's and Don'ts
 
-### Thuật ngữ chuẩn
-| Ngữ cảnh | Tiếng Việt | Tiếng Anh |
+### Standard Bilingual Terminology (`vi` / `en`)
+| Context | Vietnamese (`vi`) | English (`en`) |
 | --- | --- | --- |
-| Giỏ hàng | Giỏ hàng | Cart |
-| Nhóm gian hàng | Gian hàng | Shop |
-| Biến thể màu | Màu sắc | Color |
-| Biến thể kích cỡ / dung lượng | Kích cỡ / Dung lượng | Size / Storage |
-| Thanh toán gộp | Thanh toán | Checkout |
-| Mã chuyển khoản | Mã thanh toán | Payment code |
+| Shopping cart | Giỏ hàng | Cart |
+| Vendor group | Gian hàng | Shop |
+| Color variant | Màu sắc | Color |
+| Size / storage variant | Kích cỡ / Dung lượng | Size / Storage |
+| Combined checkout | Thanh toán | Checkout |
+| Bank transfer code | Mã thanh toán | Payment code |
 
-### Quy tắc bắt buộc
-- **Nên:** Dùng ảnh studio nền trung tính đồng bộ, thẻ sản phẩm không viền, gạch chéo mảnh cho SKU hết hàng và timeline 4 bước cho đơn hàng.
-- **Không nên:**
-  - Dùng chấm tròn xanh/vàng phát sáng hoặc badge viên thuốc pastel.
-  - Dùng chuỗi dấu chấm giữa (`A · B · C`) hoặc đưa mã ID database (`SKU #501`) lên vùng tiêu đề/tồn kho của người mua.
-  - Đóng khung hộp viền quanh thẻ sản phẩm, bộ lọc trái hay hộp mua hàng PDP.
-  - Dùng `JetBrains Mono` cho giá bán lẻ VND hoặc `transition: all`.
+### Required Guidelines
+- **Do:** Use uniform neutral studio photography, borderless product cards, thin diagonal slashes for out-of-stock SKUs, and a 4-step horizontal order milestone bar.
+- **Don't:**
+  - Use glowing green/yellow status dots or pastel pill badges.
+  - Chain metadata with middle dots (`A · B · C`) or expose raw database IDs (`SKU #501`) in customer-facing titles or stock banners.
+  - Wrap product cards, the left filter rail, or the PDP buy-box in outer bordered boxes.
+  - Render VND retail prices in `JetBrains Mono` or animate with `transition: all`.
