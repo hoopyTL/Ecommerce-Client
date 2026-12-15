@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Check, CheckCircle2, ChevronRight, Clock, Copy, Loader2, XCircle } from 'lucide-react'
-import { QRCodeSVG } from 'qrcode.react'
+import { CheckCircle2, ChevronRight, Clock, XCircle } from 'lucide-react'
 import { toast } from 'sonner'
 import { useI18n } from '@/app/providers/i18n-context'
 import type { OrderStatus } from '@/contracts/order.contract'
 import { cancelOrder } from '@/features/orders/orders.api'
+import { PaymentQrCard } from '@/features/payment/PaymentQrCard'
 import { usePaymentSession } from '@/features/payment/usePaymentSession'
 import { normalizeApiError } from '@/lib/api'
 import { formatDateTime, formatVND } from '@/lib/format'
@@ -35,9 +35,7 @@ export function PaymentQrScreen() {
   const payment = paymentQuery.data
 
   const [nowMs, setNowMs] = useState(() => Date.now())
-  const [copied, setCopied] = useState(false)
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false)
-  const copyTimerRef = useRef<number | null>(null)
 
   const expiresAtMs = useMemo(() => {
     if (!payment?.expiresAt) {
@@ -68,14 +66,6 @@ export function PaymentQrScreen() {
     }
   }, [isActivePending, cancelDialogOpen])
 
-  useEffect(() => {
-    return () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current)
-      }
-    }
-  }, [])
-
   const cancellableOrder = useMemo(() => {
     if (!payment || !isActivePending) {
       return null
@@ -99,25 +89,6 @@ export function PaymentQrScreen() {
       toast.error(normalizeApiError(err, lang).message)
     },
   })
-
-  const handleCopyCode = async () => {
-    if (!payment) {
-      return
-    }
-    try {
-      await navigator.clipboard.writeText(payment.paymentCode)
-      setCopied(true)
-      toast.success(t.copiedToast)
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current)
-      }
-      copyTimerRef.current = window.setTimeout(() => {
-        setCopied(false)
-      }, 2000)
-    } catch {
-      toast.error(lang === 'vi' ? 'Không thể sao chép vào bộ nhớ tạm.' : 'Unable to copy to clipboard.')
-    }
-  }
 
   const getOrderStatusLabel = (status: OrderStatus): string => {
     switch (status) {
@@ -280,83 +251,12 @@ export function PaymentQrScreen() {
                   </div>
                 </section>
               ) : (
-                <section className="rounded-[var(--radius-md)] border border-border bg-surface p-6 sm:p-8">
-                  {/* Active Pending Monochrome Status */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-                    <div className="flex items-center gap-2.5 text-[14px] font-medium text-ink">
-                      <Loader2 className="size-4 shrink-0 animate-spin text-ink" aria-hidden="true" />
-                      <span>{t.paymentPendingStatus}</span>
-                    </div>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-[12.5px] text-ink-muted">{t.paymentExpiresIn}</span>
-                      <span className="tabular-price font-mono text-[16px] font-semibold text-ink">
-                        {formatCountdown(remainingMs)}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* QR + Transfer Reference Grid */}
-                  <div className="mt-6 flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:gap-8">
-                    <div className="inline-block shrink-0 rounded-[var(--radius-md)] bg-white p-4">
-                      <QRCodeSVG
-                        value={`VENDORA|${payment.paymentCode}|${payment.totalAmount}`}
-                        size={220}
-                        level="M"
-                        bgColor="#FFFFFF"
-                        fgColor="#111111"
-                      />
-                    </div>
-
-                    <div className="flex w-full min-w-0 flex-1 flex-col gap-5">
-                      <div>
-                        <div className="text-[12.5px] font-medium text-ink-muted">{t.totalPaymentLabel}</div>
-                        <div className="tabular-price mt-1 text-[28px] font-bold tracking-[-0.02em] text-ink">
-                          {formatVND(payment.totalAmount)}
-                        </div>
-                      </div>
-
-                      <div>
-                        <div className="text-[12.5px] font-medium text-ink-muted">{t.paymentCodeLabel}</div>
-                        <div className="mt-1.5 flex items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-border bg-bg px-3.5 py-2.5">
-                          <span className="truncate font-mono text-[15px] font-semibold text-ink">
-                            {payment.paymentCode}
-                          </span>
-                          <Button
-                            variant="secondary"
-                            size="sm"
-                            onClick={() => void handleCopyCode()}
-                            className="shrink-0"
-                          >
-                            {copied ? (
-                              <Check className="size-3.5" aria-hidden="true" />
-                            ) : (
-                              <Copy className="size-3.5" aria-hidden="true" />
-                            )}
-                            <span>{t.copyCode}</span>
-                          </Button>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-3 pt-1">
-                        <Link
-                          to={ROUTES.accountOrders}
-                          className={getButtonClassName({ variant: 'secondary', size: 'sm' })}
-                        >
-                          {t.viewMyOrders}
-                        </Link>
-                        {cancellableOrder && (
-                          <Button
-                            variant="secondary"
-                            size="sm"
-                            onClick={() => setCancelDialogOpen(true)}
-                          >
-                            {t.cancelPaymentSession}
-                          </Button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </section>
+                <PaymentQrCard
+                  payment={payment}
+                  remainingLabel={formatCountdown(remainingMs)}
+                  canCancel={Boolean(cancellableOrder)}
+                  onRequestCancel={() => setCancelDialogOpen(true)}
+                />
               )}
             </div>
 
