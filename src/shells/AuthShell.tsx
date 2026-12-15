@@ -3,6 +3,7 @@ import { Link, Outlet } from 'react-router'
 import { useI18n } from '@/app/providers/i18n-context'
 import { useTheme } from '@/app/providers/theme-context'
 import { ROUTES } from '@/lib/routes'
+import { BrandLogo } from '@/ui/BrandLogo'
 import { PageSkeleton } from '@/ui/Skeleton'
 
 export function AuthShell() {
@@ -15,9 +16,9 @@ export function AuthShell() {
         <div className="mx-auto flex min-h-[64px] max-w-[1320px] items-center justify-between px-4 sm:px-6">
           <Link
             to={ROUTES.home}
-            className="text-[20px] font-extrabold tracking-[-0.04em] uppercase text-ink"
+            className="inline-flex items-center transition-opacity duration-150 hover:opacity-80"
           >
-            VENDORA
+            <BrandLogo size="md" />
           </Link>
           <div className="flex items-center gap-2">
             <button

@@ -1,6 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { UI_COPY } from '@/lib/i18n'
 import { getStoredLang } from '@/lib/storage'
+import { BrandLogo } from '@/ui/BrandLogo'
 
 interface ErrorBoundaryProps {
   children: ReactNode
@@ -43,7 +44,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return (
       <div className="min-h-screen flex items-center justify-center bg-bg px-4 py-12 text-ink">
         <div className="flex w-full max-w-[460px] flex-col items-center text-center gap-4">
-          <span className="text-[18px] font-extrabold tracking-[-0.04em] uppercase text-ink">VENDORA</span>
+          <BrandLogo size="sm" />
           <h1 className="m-0 text-[24px] font-bold tracking-[-0.02em] text-ink">{t.errorBoundaryTitle}</h1>
           <p className="m-0 max-w-[44ch] text-[14.5px] leading-relaxed text-ink-muted">
             {t.errorBoundaryDesc}

@@ -12,6 +12,7 @@ import { cn } from '@/lib/cn'
 import { resolveTranslation } from '@/lib/i18n'
 import { canAccessAdminPortal, canAccessSellerPortal } from '@/lib/permissions'
 import { ROUTES } from '@/lib/routes'
+import { BrandLogo } from '@/ui/BrandLogo'
 import { Drawer } from '@/ui/Drawer'
 import {
   DropdownMenu,
@@ -96,9 +97,9 @@ export function StorefrontShell() {
 
             <Link
               to={ROUTES.home}
-              className="text-[20px] font-extrabold tracking-[-0.04em] uppercase text-ink whitespace-nowrap"
+              className="inline-flex items-center transition-opacity duration-150 hover:opacity-80"
             >
-              VENDORA
+              <BrandLogo size="md" />
             </Link>
           </div>
 
@@ -260,9 +261,9 @@ export function StorefrontShell() {
             <div className="flex flex-col gap-2.5">
               <Link
                 to={ROUTES.home}
-                className="text-[18px] font-extrabold tracking-[-0.04em] uppercase text-ink"
+                className="inline-flex w-fit items-center transition-opacity duration-150 hover:opacity-80"
               >
-                VENDORA
+                <BrandLogo size="sm" />
               </Link>
               <p className="m-0 max-w-[30ch] text-[13.5px] leading-relaxed text-ink-muted">
                 {t.heroSub}

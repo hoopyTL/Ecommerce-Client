@@ -7,6 +7,7 @@ import { useTheme } from '@/app/providers/theme-context'
 import { cn } from '@/lib/cn'
 import { canAccessAdminPortal, canAccessSellerPortal } from '@/lib/permissions'
 import { ROUTES } from '@/lib/routes'
+import { BrandLogo } from '@/ui/BrandLogo'
 import { Drawer } from '@/ui/Drawer'
 import {
   DropdownMenu,
@@ -93,9 +94,9 @@ export function PortalShell({ portalKind, portalTitle, navItems }: PortalShellPr
 
             <Link
               to={ROUTES.home}
-              className="text-[19px] font-extrabold tracking-[-0.04em] uppercase text-ink whitespace-nowrap"
+              className="inline-flex items-center transition-opacity duration-150 hover:opacity-80"
             >
-              VENDORA
+              <BrandLogo size="md" />
             </Link>
 
             <span className="hidden h-4 w-px bg-border sm:inline-block" aria-hidden="true" />
